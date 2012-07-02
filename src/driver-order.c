@@ -30,6 +30,7 @@
 #include "driver-order.h"
 
 const char* const ca_driver_order[] = {
+	"multi",
 #ifdef HAVE_PULSE
         "pulse",
 #endif
