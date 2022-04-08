@@ -114,6 +114,8 @@ static GQuark
  * exported function */
 void gtk_module_init(gint *argc, gchar ***argv[]);
 
+static void on_object_disposed(gpointer data, GObject *object);
+
 static const char *translate_message_tye(GtkMessageType mt) {
         static const char *const message_type_table[] = {
                 [GTK_MESSAGE_INFO] = "dialog-information",
@@ -180,8 +182,10 @@ static GtkDialog* find_parent_dialog(GtkWidget *w) {
 }
 
 static void free_sound_event(SoundEventData *d) {
-
-        g_object_unref(d->object);
+        if (d->object) {
+                g_object_weak_unref(d->object, on_object_disposed, d);
+                g_clear_object(&d->object);
+        }
 
         if (d->arg1_is_set)
                 g_value_unset(&d->arg1);
@@ -851,6 +855,34 @@ static gboolean idle_cb(void *userdata) {
 
 static void connect_settings(void);
 
+static void on_object_disposed(gpointer data, GObject *object)
+{
+        /* Workaround missing handler for gtk_quit in gtk 3.0, but safe to use in 2.0.
+         * As we may try to remove disposed objects on idle, so let's avoid this
+         * by just removing the queued events, if an object gets disposed earlier than
+         * we expect.
+         * https://gitlab.gnome.org/GNOME/glib/-/issues/389
+         */
+        SoundEventData *d = data;
+
+        /* If the object is set here, it means that we're running this as per
+         * the object being disposed when the reference count has not dropped to
+         * 0 yet, as per a manual call of g_object_run_dispose (or
+         * gtk_widget_destroy), so it means that we can safely release the extra
+         * reference that had been added in emission_hook_cb()
+         */
+        g_assert(d->object == NULL || d->object->ref_count > 1);
+        g_clear_object(&d->object);
+
+        g_queue_remove(&sound_event_queue, d);
+        free_sound_event(d);
+
+        if (idle_id && !sound_event_queue.length) {
+                g_source_remove(idle_id);
+                idle_id = 0;
+        }
+}
+
 static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_values, const GValue *param_values, gpointer data) {
         static SoundEventData *d = NULL;
         GdkEvent *e;
@@ -889,6 +921,7 @@ static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_valu
         d = g_slice_new0(SoundEventData);
 
         d->object = g_object_ref(object);
+        g_object_weak_ref(object, on_object_disposed, d);
 
         d->signal_id = hint->signal_id;
 
@@ -956,8 +989,21 @@ static void connect_settings(void) {
         connected = TRUE;
 }
 
-#if GTK_CHECK_VERSION(3,0,0)
-#warning "We really need a quit handler in Gtk 3.0, https://bugzilla.gnome.org/show_bug.cgi?id=639770"
+#if GTK_CHECK_VERSION(3, 0, 0)
+/* Workaround missing quit_handler on gtk3
+ * https://gitlab.gnome.org/GNOME/glib/-/issues/389
+ */
+
+static void
+on_display_closed(GdkDisplay *display)
+{
+        if (idle_id) {
+                g_source_remove(idle_id);
+                idle_id = 0;
+        }
+
+        dispatch_queue();
+}
 #else
 static gboolean quit_handler(gpointer data) {
         dispatch_queue();
@@ -966,7 +1012,6 @@ static gboolean quit_handler(gpointer data) {
 #endif
 
 G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
-
         /* This is the same quark libgnomeui uses! */
         disable_sound_quark = g_quark_from_string("gnome_disable_sound_events");
         was_iconized_quark = g_quark_from_string("canberra_was_iconized");
@@ -994,6 +1039,8 @@ G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
 
 #if !GTK_CHECK_VERSION(3,0,0)
         gtk_quit_add(1, quit_handler, NULL);
+#else
+        g_signal_connect(gdk_display_get_default (), "closed", G_CALLBACK (on_display_closed), NULL);
 #endif
 }
 
