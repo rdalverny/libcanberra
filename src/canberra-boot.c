@@ -124,11 +124,11 @@ static char *find_device(void) {
         }
 
         if (internal_device >= 0)
-                asprintf(&s, "front:%i", internal_device);
+                asprintf(&s, "plughw:%i,0", internal_device);
         else if (pci_device >= 0)
-                asprintf(&s, "front:%i", pci_device);
+                asprintf(&s, "plughw:%i,0", pci_device);
         else if (other_device >= 0)
-                asprintf(&s, "front:%i", other_device);
+                asprintf(&s, "plughw:%i,0", other_device);
 
 finish:
         if (udev_enum)
