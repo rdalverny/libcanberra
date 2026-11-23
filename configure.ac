@@ -27,9 +27,9 @@ AC_PREREQ([2.68])
 
 AC_INIT([libcanberra],
         [ca_version],
-        [mzyvopnaoreen (at) 0pointer (dot) de],
+        [https://github.com/rdalverny/libcanberra/issues],
         [libcanberra],
-        [http://0pointer.de/lennart/projects/libcanberra/])
+        [https://github.com/rdalverny/libcanberra])
 
 AC_CONFIG_SRCDIR([src/common.c])
 AC_CONFIG_HEADERS([config.h])
