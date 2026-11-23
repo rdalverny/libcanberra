@@ -1,4 +1,4 @@
-                                libcanberra 0.30
+                                libcanberra 0.31
 
    Copyright 2008-2012 Lennart Poettering
      * [1]License
@@ -219,7 +219,7 @@ Download
    [43]https://github.com/rdalverny/libcanberra/releases. Releases up to
    0.30 are at [44]http://0pointer.de/lennart/projects/libcanberra/.
 
-   The current release is [45]0.30
+   The current release is [45]0.31
 
    Release tarballs from 0.31 on are signed with the OpenPGP key of Romain
    d'Alverny, fingerprint:
@@ -292,5 +292,5 @@ References
   42. http://0pointer.de/lennart/projects/libcanberra/gtkdoc/
   43. https://github.com/rdalverny/libcanberra/releases
   44. http://0pointer.de/lennart/projects/libcanberra/
-  45. https://github.com/rdalverny/libcanberra/releases/download/v0.30/libcanberra-0.30.tar.xz
+  45. https://github.com/rdalverny/libcanberra/releases/download/v0.31/libcanberra-0.31.tar.xz
   46. https://github.com/rdalverny/libcanberra/issues

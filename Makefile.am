@@ -21,6 +21,7 @@ dist_doc_DATA = README CONTRIBUTING.md
 EXTRA_DIST = \
 	autogen.sh \
 	LGPL \
+	NEWS \
 	vala/libcanberra.vapi \
 	vala/libcanberra-gtk.vapi
 

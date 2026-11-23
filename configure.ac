@@ -20,7 +20,7 @@
 # <http://www.gnu.org/licenses/>.
 
 m4_define([ca_major],[0])
-m4_define([ca_minor],[30])
+m4_define([ca_minor],[31])
 m4_define([ca_version],[ca_major.ca_minor])
 
 AC_PREREQ([2.68])
@@ -39,8 +39,8 @@ AC_CONFIG_AUX_DIR([build-aux])
 AM_INIT_AUTOMAKE([foreign 1.11 -Wall silent-rules tar-pax no-dist-gzip dist-xz])
 AM_SILENT_RULES([yes])
 
-AC_SUBST(LIBCANBERRA_VERSION_INFO, [2:5:2])
-AC_SUBST(LIBCANBERRA_GTK_VERSION_INFO, [1:9:1])
+AC_SUBST(LIBCANBERRA_VERSION_INFO, [2:6:2])
+AC_SUBST(LIBCANBERRA_GTK_VERSION_INFO, [1:10:1])
 
 AC_CANONICAL_HOST
 AC_DEFINE_UNQUOTED([CANONICAL_HOST], "$host", [Canonical host string.])

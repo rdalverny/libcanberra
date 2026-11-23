@@ -1,0 +1,29 @@
+libcanberra 0.31
+================
+
+First release since 0.30 (2012). It gathers only the Linux patches
+several distributions already ship.
+
+Upstream is now https://github.com/rdalverny/libcanberra,
+bugs at https://github.com/rdalverny/libcanberra/issues.
+
+* gtk: no X11 calls on a non-X11 display (Wayland, broadway).
+  (from Fedora, Debian)
+* gtk-module: no abort when the display closes with a sound event
+  queued.
+  (Debian, Ubuntu)
+* build-sys: link the GTK modules with gmodule (fixes
+  --no-undefined and gold).
+  (Debian)
+* The "multi" driver is the default: when pulse is installed but no
+  server runs, the other backends are tried.
+  (openSUSE)
+* canberra-boot: plays on plughw instead of front, which works under
+  PipeWire and PulseAudio.
+  (Fedora)
+* The login sound also plays in Unity sessions.
+  (Debian, Ubuntu)
+* README is plain text in git: make dist no longer needs lynx
+  (fdo#31451). --disable-lynx is ignored.
+* CONTRIBUTING.md: what contributions need (tests, sign-off,
+  licensing), installed in docdir.
