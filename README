@@ -221,6 +221,21 @@ Download
 
    The current release is [45]0.30
 
+   Release tarballs from 0.31 on are signed with the OpenPGP key of Romain
+   d'Alverny, fingerprint:
+7C7B 4E98 0212 706A 5280  5CC2 85BF 3598 695A C115
+
+   To check a tarball:
+gpg --recv-keys 7C7B4E980212706A52805CC285BF3598695AC115
+gpg --verify libcanberra-0.31.tar.xz.asc libcanberra-0.31.tar.xz
+
+   They are also signed with minisign, public key:
+RWTq28RNajfu/9Aqhuo5AF0QKFYbCIV6sl9lrsx8W/1sbTfyZFWGpwGT
+
+   To check a tarball:
+minisign -Vm libcanberra-0.31.tar.xz \
+    -P RWTq28RNajfu/9Aqhuo5AF0QKFYbCIV6sl9lrsx8W/1sbTfyZFWGpwGT
+
    Get libcanberra's development sources from the git repository:
 git clone https://github.com/rdalverny/libcanberra.git
 
