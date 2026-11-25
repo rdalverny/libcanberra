@@ -16,11 +16,7 @@
 # License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
-dist_doc_DATA =
-
-if USE_LYNX
-dist_doc_DATA += README
-endif
+dist_doc_DATA = README
 
 EXTRA_DIST = \
 	autogen.sh \
@@ -28,12 +24,7 @@ EXTRA_DIST = \
 	vala/libcanberra.vapi \
 	vala/libcanberra-gtk.vapi
 
-SUBDIRS = src gtkdoc doc
-
-MAINTAINERCLEANFILES = README
-if USE_LYNX
-noinst_DATA = README
-endif
+SUBDIRS = src gtkdoc
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = libcanberra.pc
@@ -60,18 +51,3 @@ DISTCHECK_CONFIGURE_FLAGS =  \
 	--with-systemdsystemunitdir=$$dc_install_base/$(systemdsystemunitdir)
 
 ACLOCAL_AMFLAGS = -I m4
-
-README:
-	rm -f README
-	$(MAKE) -C doc README
-	ln -s doc/README README
-
-homepage: dist
-	test -d $$HOME/homepage/private
-	mkdir -p $$HOME/homepage/private/projects/libcanberra $$HOME/homepage/private/projects/libcanberra/gtkdoc
-	cp libcanberra-@PACKAGE_VERSION@.tar.xz $$HOME/homepage/private/projects/libcanberra
-	cp doc/README.html doc/style.css $$HOME/homepage/private/projects/libcanberra
-	cp -a gtkdoc/html/* $$HOME/homepage/private/projects/libcanberra/gtkdoc
-	ln -sf README.html $$HOME/homepage/private/projects/libcanberra/index.html
-
-.PHONY: homepage

@@ -3,7 +3,6 @@
 /src/canberra-system-shutdown-reboot.service
 /src/canberra-system-shutdown.service
 /libcanberra-gtk3.pc
-/README
 Makefile
 Makefile.in
 /aclocal.m4
