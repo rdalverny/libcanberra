@@ -16,7 +16,7 @@
 # License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
-dist_doc_DATA = README
+dist_doc_DATA = README CONTRIBUTING.md
 
 EXTRA_DIST = \
 	autogen.sh \
