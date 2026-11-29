@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:12
+
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git gcc make tar xz-utils pkg-config \
+            autoconf automake libtool intltool gettext gtk-doc-tools \
+            libltdl-dev libvorbis-dev libtdb-dev libasound2-dev \
+            libpulse-dev libgstreamer1.0-dev libudev-dev \
+            libgtk-3-dev libgtk-3-bin libgtk2.0-dev xvfb
+
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          ./configure \
+            --enable-alsa --enable-oss --enable-pulse --enable-udev \
+            --enable-gstreamer --enable-null --enable-gtk --enable-gtk3 \
+            --enable-tdb --enable-gtk-doc
+
+      - name: Build
+        run: make -j"$(nproc)"
+
+      - name: Test
+        run: make check
+
+      - name: Distcheck
+        run: make -j"$(nproc)" distcheck
+
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: |
+            config.log
+            **/test-suite.log
+            **/*.log
+          if-no-files-found: ignore
