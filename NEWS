@@ -27,3 +27,70 @@ bugs at https://github.com/rdalverny/libcanberra/issues.
   (fdo#31451). --disable-lynx is ignored.
 * CONTRIBUTING.md: what contributions need (tests, sign-off,
   licensing), installed in docdir.
+
+Releases up to 0.30
+===================
+
+From Lennart Poettering's README. Archives at
+http://0pointer.de/lennart/projects/libcanberra/
+
+- Tue 25 Sep 2012: Version 0.30
+  released; Port to GStreamer 1.0.
+- Tue 15 May 2012: Version 0.29
+  released; A couple of bugfixes, drop GConf usage.
+- Thu 24 Feb 2011: Version 0.28
+  released; Hook properly into GNOME 3.0 sessions; this drops support for
+  GNOME 2.0 sessions, but not applications.
+- Fri 18 Feb 2011: Version 0.27
+  released; Gtk+ 3.x fixes; add new tool to implement boot-up sounds when
+  used with systemd; other fixes
+- Mon 4 Oct 2010: Version 0.26
+  released; Gtk+ 3.x fixes.
+- Sun 13 Jun 2010: Version 0.25
+  released; Optionally build with Gtk+ 3.x in addition to Gtk+ 2.x.
+- Mon 19 Apr 2010: Version 0.24
+  released; GTK code is now fine with GSEAL. Minor fixes in the PulseAudio
+  backend, other fixes.
+- Sat 20 Feb 2010: Version 0.23
+  released; various minor fixes in the pulse and gstreamer backends as well
+  in the Vala API. Support for the recently standardized Vorbis 6.1/7.1
+  multichannel modes.
+- Tue 20 Oct 2009: Version 0.22
+  released; small fix to make sure we don't dereference a null pointer.
+- Fri 16 Oct 2009: Version 0.21
+  released; suppress casting warning
+- Thu 15 Oct 2009: Version 0.20
+  released; minor casting fix
+- Wed 14 Oct 2009: Version 0.19
+  released; some important fixes for the Gtk support
+- Sun 20 Sep 2009: Version 0.18
+  released; numerous updates for the Gtk support
+- Fri 12 Sep 2009: Version 0.17
+  released; add vala vapi file; numerous updates to Gtk support
+- Thu 27 Aug 2009: Version 0.16
+  released; add new ca_context_playing() call
+- Wed 5 Aug 2009: Version 0.15
+  released; bug fixes
+- Thu 2 Jul 2009: Version 0.14
+  released; bug fixes
+- Tue 23 Jun 2009: Version 0.13
+  released; multichannel support; gtk multihead support; bug fixes
+- Mon 13 Apr 2009: Version 0.12
+  released; changes include: various fixes and updates for the PulseAudio
+  backend; detect forks and return an error for all functions in that case
+- Wed 21 Jan 2009: Version 0.11
+  released; changes include: major GStreamer backend fixes; update to
+  libtool 2.2; a few other fixes
+- Mon 6 Oct 2008: Version 0.10
+  released; changes include: install Gtk+ module using GConf; a few other
+  fixes
+- Tue 9 Sep 2008: Version 0.9
+  released; changes include: GStreamer fixes, include (optional) libtdb
+  based lookup cache.
+- Thu 28 Aug 2008: Version 0.8
+  released; changes include: new OSS and GStreamer backend; portability
+  fixes for FreeBSD/Solaris; the multi backend works now
+- Thu 14 Aug 2008: Version 0.7
+  released; changes include: documentation updates; various bug fixes; add
+  this web site/README; allow playback of event sounds with only a sound
+  file path specified; other changes

@@ -16,12 +16,11 @@
 # License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
-dist_doc_DATA = README CONTRIBUTING.md
+dist_doc_DATA = README.md CONTRIBUTING.md NEWS
 
 EXTRA_DIST = \
 	autogen.sh \
 	LGPL \
-	NEWS \
 	vala/libcanberra.vapi \
 	vala/libcanberra-gtk.vapi
 
@@ -52,3 +51,4 @@ DISTCHECK_CONFIGURE_FLAGS =  \
 	--with-systemdsystemunitdir=$$dc_install_base/$(systemdsystemunitdir)
 
 ACLOCAL_AMFLAGS = -I m4
+
